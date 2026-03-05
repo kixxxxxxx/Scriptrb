@@ -1,0 +1,28 @@
+-- Script pour freezer un joueur spécifique sur Roblox
+local Players = game:GetService("Players")
+local targetPlayerName = "NomDuJoueur" -- Remplace par le pseudo du joueur cible
+
+local function freezePlayer(player)
+    if player.Character then
+        local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = 0
+            humanoid.JumpPower = 0
+            -- Désactive les collisions pour empêcher tout mouvement
+            for _, part in pairs(player.Character:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.Anchored = true
+                end
+            end
+        end
+    end
+end
+
+-- Boucle pour vérifier si le joueur est connecté et le freezer
+while true do
+    local targetPlayer = Players:FindFirstChild(targetPlayerName)
+    if targetPlayer then
+        freezePlayer(targetPlayer)
+    end
+    wait(1) -- Vérifie toutes les secondes
+end
